@@ -139,7 +139,7 @@ export default function VideoAnalysisPage() {
   };
 
   return (
-    <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-section flex flex-col gap-gutter-lg">
+    <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-8 sm:py-section flex flex-col gap-gutter-md sm:gap-gutter-lg">
       <div>
         <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
           AI Exercise Video Analysis
@@ -409,7 +409,7 @@ export default function VideoAnalysisPage() {
                 autoPlay
                 loop
                 playsInline
-                className="w-full max-h-[520px] rounded-lg bg-black border border-outline-variant"
+                className="w-full max-h-[320px] sm:max-h-[520px] rounded-lg bg-black border border-outline-variant"
               />
             </div>
           )}
@@ -639,7 +639,7 @@ export default function VideoAnalysisPage() {
                     muted
                     loop
                     playsInline
-                    className="w-full h-72 object-contain"
+                    className="w-full h-48 sm:h-72 object-contain"
                   />
                 )}
                 <div className="absolute top-2 left-2 bg-surface/85 border border-outline-variant rounded px-2.5 py-1.5 font-metric text-label-sm text-on-surface">

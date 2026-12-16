@@ -95,7 +95,7 @@ export default function LandingPage() {
             <div className="absolute inset-0 bg-gradient-to-r from-surface via-surface/85 to-surface/65" />
           </div>
 
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-page-margin py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-page-margin py-10 sm:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center">
             <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
               <div className="flex items-center gap-gutter-sm">
                 <span className="w-6 h-0.5 bg-primary inline-block" aria-hidden="true" />
@@ -402,7 +402,7 @@ export default function LandingPage() {
                 playsInline
                 preload="auto"
                 aria-label="Annotated barbell back squat form analysis demo"
-                className="w-full h-80 object-cover"
+                className="w-full h-56 sm:h-80 object-cover"
               >
                 <source src="/assets/squat-demo.mp4" type="video/mp4" />
               </video>
@@ -486,7 +486,7 @@ export default function LandingPage() {
               <img
                 src="/assets/power-bowl.jpg"
                 alt="High-protein paneer and quinoa bowl"
-                className="w-full h-80 object-cover"
+                className="w-full h-56 sm:h-80 object-cover"
               />
               <div className="p-gutter-md bg-surface-container flex flex-wrap items-center justify-between gap-gutter-sm border-t border-outline-variant">
                 <span className="font-title text-title-md text-on-surface">Nourish Bowl</span>
@@ -621,7 +621,7 @@ export default function LandingPage() {
 
         {/* Section 6: Live Athlete Snapshot & Bottom CTA */}
         <section id="athlete-snapshot" className="max-w-7xl mx-auto px-4 sm:px-page-margin py-section-lg">
-          <div className="bg-surface-container-low border border-outline-variant rounded-xl p-gutter-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-xl">
+          <div className="bg-surface-container-low border border-outline-variant rounded-xl p-5 sm:p-gutter-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-lg lg:gap-gutter-xl">
             <div className="flex flex-col gap-gutter-sm">
               {user && profileCompleted ? (
                 <>

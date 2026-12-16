@@ -131,7 +131,7 @@ export default function DashboardPage() {
   const currentDietDay = dietDays.find((d) => d.day === selectedDay) || dietDays[0];
 
   return (
-    <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-section flex flex-col gap-gutter-lg">
+    <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-8 sm:py-section flex flex-col gap-gutter-md sm:gap-gutter-lg">
       {/* Page Title & Actions */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
         <div>
@@ -546,7 +546,19 @@ export default function DashboardPage() {
                       </span>
                     </div>
 
-                    <div className="overflow-x-auto dark-scroll">
+                    <div className="block sm:hidden flex flex-col gap-2">
+                      {(currentWorkoutDay.exercises || []).map((ex, idx) => (
+                        <div key={idx} className="bg-surface-container border border-outline-variant rounded-md p-3 flex flex-col gap-1">
+                          <strong className="font-title text-title-md text-on-surface">{ex.name}</strong>
+                          <div className="font-metric text-label-md text-accent-text">
+                            {ex.sets} sets × {ex.reps} {ex.rest_seconds ? `• Rest ${ex.rest_seconds}s` : ''}
+                          </div>
+                          {ex.notes && <div className="font-body text-body-sm text-on-surface-variant">{ex.notes}</div>}
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="hidden sm:block overflow-x-auto dark-scroll">
                       <table className="w-full text-left border-collapse text-body-sm">
                         <thead>
                           <tr className="border-b border-outline-variant bg-surface-container text-on-surface-variant font-label text-label-md uppercase">
@@ -616,7 +628,22 @@ export default function DashboardPage() {
                     </span>
                   </div>
 
-                  <div className="overflow-x-auto dark-scroll">
+                  <div className="block sm:hidden flex flex-col gap-2">
+                    {(currentDietDay.meals || []).map((m, idx) => (
+                      <div key={idx} className="bg-surface-container border border-outline-variant rounded-md p-3 flex flex-col gap-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <strong className="font-title text-title-md text-on-surface">{m.meal_type}</strong>
+                          <span className="font-metric text-label-md text-accent-text">{m.calories} kcal</span>
+                        </div>
+                        <div className="font-body text-body-sm text-on-surface">{m.food_items} ({m.quantity})</div>
+                        <div className="font-metric text-label-sm text-on-surface-variant">
+                          P: {m.protein_g}g • C: {m.carbs_g}g • F: {m.fats_g}g
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="hidden sm:block overflow-x-auto dark-scroll">
                     <table className="w-full text-left border-collapse text-body-sm">
                       <thead>
                         <tr className="border-b border-outline-variant bg-surface-container text-on-surface-variant font-label text-label-md uppercase">

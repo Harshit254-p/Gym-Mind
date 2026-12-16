@@ -116,7 +116,7 @@ export default function GoalsPage() {
   };
 
   return (
-    <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-section flex flex-col gap-gutter-lg">
+    <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-8 sm:py-section flex flex-col gap-gutter-md sm:gap-gutter-lg">
       <div>
         <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Goals</h1>
         <p className="font-body text-body-md text-on-surface-variant mt-1">

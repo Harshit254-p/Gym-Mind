@@ -107,7 +107,7 @@ export default function ChatPage() {
     .join(' • ');
 
   return (
-    <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-section flex flex-col gap-gutter-lg">
+    <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-8 sm:py-section flex flex-col gap-gutter-md sm:gap-gutter-lg">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
         <div>
           <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
@@ -143,7 +143,7 @@ export default function ChatPage() {
             </span>
           </div>
 
-          <div className="flex flex-col gap-gutter-sm max-h-[340px] overflow-y-auto dark-scroll">
+          <div className="flex flex-col gap-gutter-sm max-h-36 lg:max-h-[340px] overflow-y-auto dark-scroll">
             {conversations.length === 0 ? (
               <p className="px-2 font-body text-body-sm text-on-surface-variant">
                 No conversations yet. Start chatting on the right.
@@ -189,7 +189,7 @@ export default function ChatPage() {
         </aside>
 
         {/* Right: Chat Transcript & Input Bar */}
-        <section className="lg:col-span-8 bg-surface-container-low border border-outline-variant rounded-lg flex flex-col min-h-[540px]">
+        <section className="lg:col-span-8 bg-surface-container-low border border-outline-variant rounded-lg flex flex-col min-h-[420px] sm:min-h-[540px]">
           <div className="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-gutter-sm">
               <span className="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true" />
@@ -200,7 +200,7 @@ export default function ChatPage() {
             </span>
           </div>
 
-          <div className="flex-1 p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto max-h-[440px] dark-scroll">
+          <div className="flex-1 p-4 sm:p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto max-h-[52vh] sm:max-h-[440px] dark-scroll">
             {messages.length === 0 ? (
               <div className="self-start max-w-2xl bg-surface-container border border-outline-variant rounded-lg p-gutter-md">
                 <p className="font-body text-body-md text-on-surface">
@@ -245,7 +245,7 @@ export default function ChatPage() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask Gymmind AI about workouts, form, or nutrition..."
                 required
-                className="flex-1 rounded bg-surface-container border border-outline-variant px-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                className="min-w-0 flex-1 rounded bg-surface-container border border-outline-variant px-3.5 sm:px-4 py-2.5 sm:py-3 text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
               />
               <button
                 type="submit"

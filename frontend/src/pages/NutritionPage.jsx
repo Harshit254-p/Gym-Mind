@@ -63,7 +63,7 @@ export default function NutritionPage() {
       : aiResult?.text || (aiResult ? JSON.stringify(aiResult, null, 2) : '');
 
   return (
-    <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-section flex flex-col gap-gutter-lg">
+    <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-8 sm:py-section flex flex-col gap-gutter-md sm:gap-gutter-lg">
       <div>
         <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
           Nutrition &amp; Food Photo AI
@@ -98,7 +98,7 @@ export default function NutritionPage() {
               <span className="font-label text-label-md uppercase text-on-surface-variant">
                 Meal Photo (.JPG, .JPEG, .PNG, .WEBP)
               </span>
-              <div className="border-2 border-dashed border-outline-variant hover:border-primary/70 rounded-lg bg-surface-container p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm transition-colors duration-state-change">
+              <div className="border-2 border-dashed border-outline-variant hover:border-primary/70 rounded-lg bg-surface-container p-6 sm:p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm transition-colors duration-state-change">
                 <div className="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
                   <span className="material-symbols-outlined text-headline-md" aria-hidden="true">add_a_photo</span>
                 </div>

@@ -34,7 +34,7 @@ function TagListEditor({ label, items, onChange, placeholder, emptyText }) {
             }
           }}
           placeholder={placeholder}
-          className="flex-1 rounded bg-surface-container border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          className="min-w-0 flex-1 rounded bg-surface-container border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
         />
         <button
           type="button"
@@ -167,7 +167,7 @@ export default function ProfilePage() {
   };
 
   return (
-    <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-section flex flex-col gap-gutter-lg">
+    <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-8 sm:py-section flex flex-col gap-gutter-md sm:gap-gutter-lg">
       {/* Page Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
         <div className="flex items-center gap-gutter-md">
