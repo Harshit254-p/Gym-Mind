@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gc
 import logging
 import math
 import subprocess
@@ -539,6 +540,9 @@ def _transcode_h264(raw_path: Path, out_path: Path) -> Path:
                 "-y",
                 "-i", str(raw_path),
                 "-c:v", "libx264",
+                "-preset", "ultrafast",
+                "-threads", "1",
+                "-crf", "26",
                 "-pix_fmt", "yuv420p",
                 "-movflags", "+faststart",
                 "-an",
@@ -587,8 +591,17 @@ def process_workout_video(
     fps = cap.get(cv2.CAP_PROP_FPS) or 25.0
     if fps <= 1.0 or fps > 120.0:
         fps = 25.0
-    width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 640)
-    height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 480)
+    orig_w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 640)
+    orig_h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 480)
+    # Downscale large phone/4K videos to max 720px on longest side (even dims for H.264) to prevent OOM on Railway
+    max_dim = max(orig_w, orig_h)
+    if max_dim > 720:
+        scale_ratio = 720.0 / max_dim
+        width = max(2, int(orig_w * scale_ratio) // 2 * 2)
+        height = max(2, int(orig_h * scale_ratio) // 2 * 2)
+    else:
+        width = max(2, orig_w // 2 * 2)
+        height = max(2, orig_h // 2 * 2)
     total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
 
     out_final = Path(output_video_path)
@@ -636,6 +649,8 @@ def process_workout_video(
             ret, frame = cap.read()
             if not ret:
                 break
+            if frame.shape[1] != width or frame.shape[0] != height:
+                frame = cv2.resize(frame, (width, height), interpolation=cv2.INTER_AREA)
             total_processed += 1
             timestamp_ms = int((total_processed / fps) * 1000)
             timestamp_s = round(total_processed / fps, 2)
@@ -855,6 +870,7 @@ def process_workout_video(
 
     cap.release()
     writer.release()
+    gc.collect()
 
     emit(7, "Preparing MediaPipe analysis data", {
         "exercise_name": exercise_name,
