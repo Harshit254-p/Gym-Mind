@@ -1,0 +1,13 @@
+services:
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    volumes: [mongodb_data:/data/db]
+  api:
+    build: .
+    env_file: .env
+    ports: ["8000:8000"]
+    depends_on: [mongodb]
+    volumes: ["./uploads:/app/uploads"]
+volumes:
+  mongodb_data:
